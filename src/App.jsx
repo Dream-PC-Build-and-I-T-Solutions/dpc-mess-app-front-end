@@ -1,5 +1,6 @@
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { AuthProvider, useAuth } from "./context/AuthContext";
+import { ThemeProvider } from "./context/ThemeContext"; // Added import
 import ProtectedRoute from "./components/ProtectedRoute";
 import Signup from "./pages/Signup";
 import Login from "./pages/Login";
@@ -28,7 +29,6 @@ const AppRoutes = () => (
     <Route path="/admin" element={<AdminDashboard />} />
 
     {/* Fallback: direct URL access to a specific chat */}
-    {/* e.g. someone bookmarks https://chatmehere.vercel.app/chat/abc123 */}
     <Route path="/chat/:userId" element={
       <ProtectedRoute>
         <div style={{ display: 'flex', height: '100vh' }}>
@@ -43,11 +43,13 @@ const AppRoutes = () => (
 );
 
 const App = () => (
-  <BrowserRouter>
-    <AuthProvider>
-      <AppRoutes />
-    </AuthProvider>
-  </BrowserRouter>
+  <ThemeProvider> 
+    <BrowserRouter>
+      <AuthProvider>
+        <AppRoutes />
+      </AuthProvider>
+    </BrowserRouter>
+  </ThemeProvider>
 );
 
 export default App;

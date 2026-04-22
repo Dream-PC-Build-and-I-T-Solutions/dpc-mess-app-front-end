@@ -31,9 +31,9 @@ const ConfirmModal = ({ title, message, onConfirm, onCancel, danger }) => (
     <div style={{ ...mS.modal, maxWidth: 380 }}>
       <div style={mS.modalHeader}>
         <span style={{ fontSize: 20 }}>{danger ? "⚠️" : "❓"}</span>
-        <h3 style={{ fontSize: 17, fontWeight: 700, color: "#1a202c" }}>{title}</h3>
+        <h3 style={{ fontSize: 17, fontWeight: 700, color: "#e1e6f0" }}>{title}</h3>
       </div>
-      <p style={{ fontSize: 14, color: "#718096", padding: "0 24px 20px", lineHeight: 1.6 }}>{message}</p>
+      <p style={{ fontSize: 14, color: "#6b6f78", padding: "0 24px 20px", lineHeight: 1.6 }}>{message}</p>
       <div style={{ display: "flex", gap: 10, padding: "0 24px 24px" }}>
         <button onClick={onCancel} style={mS.cancelBtn}>Cancel</button>
         <button onClick={onConfirm} style={danger ? mS.dangerBtn : mS.confirmBtn}>Confirm</button>
@@ -73,8 +73,8 @@ const EditUserModal = ({ user, onSave, onClose }) => {
     <div style={mS.overlay}>
       <div style={{ ...mS.modal, maxWidth: 480 }}>
         <div style={mS.modalHeader}>
-          <img src={user.avatar || `https://ui-avatars.com/api/?name=${user.firstName}+${user.lastName}&background=89253E&color=fff`} alt="" style={{ width: 40, height: 40, borderRadius: "50%", objectFit: "cover" }} />
-          <h3 style={{ fontSize: 17, fontWeight: 700, color: "#1a202c" }}>Edit User</h3>
+          <img src={user.avatar || `https://ui-avatars.com/api/?name=${user.firstName}+${user.lastName}&background=a2a5ab&color=fff`} alt="" style={{ width: 40, height: 40, borderRadius: "50%", objectFit: "cover" }} />
+          <h3 style={{ fontSize: 17, fontWeight: 700, color: "#e1e6f0" }}>Edit User</h3>
           <button onClick={onClose} style={mS.closeX}>✕</button>
         </div>
         <div style={{ padding: "0 24px 24px", display: "flex", flexDirection: "column", gap: 14 }}>
@@ -236,10 +236,10 @@ const AdminDashboard = () => {
     return (
       <>
         <style>{`
-          @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+          @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
           @import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css');
           *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-          body { font-family: 'Poppins', sans-serif; }
+          body { font-family: 'Inter', sans-serif; }
           @keyframes adminFadeUp {
             from { opacity: 0; transform: translateY(28px) scale(0.98); }
             to   { opacity: 1; transform: translateY(0) scale(1); }
@@ -247,8 +247,8 @@ const AdminDashboard = () => {
           .admin-login-page {
             min-height: 100vh; width: 100%;
             display: flex; align-items: center; justify-content: center;
-            font-family: 'Poppins', sans-serif;
-            background: #ffffff; padding: 24px 16px;
+            font-family: 'Inter', sans-serif;
+            background: #18191a; padding: 24px 16px;
           }
           .admin-login-card {
             display: flex; width: 100%; max-width: 900px; min-height: 500px;
@@ -258,12 +258,12 @@ const AdminDashboard = () => {
           }
           .admin-login-left {
             flex: 1.1;
-            background: linear-gradient(145deg, #89253E 0%, #5a2d5a 45%, #3A6186 100%);
+            background: linear-gradient(145deg, #2c2c2e 0%, #1c1c1e 45%, #111112 100%);
             display: flex; align-items: flex-end; justify-content: flex-start;
             padding: 40px 44px; position: relative; overflow: hidden;
           }
           .admin-login-right {
-            flex: 1; background: #1e1e2e;
+            flex: 1; background: #18191a;
             display: flex; align-items: center; justify-content: center;
             padding: 52px 44px;
           }
@@ -291,22 +291,22 @@ const AdminDashboard = () => {
             width: 100%; height: 46px;
             background: transparent; border: none;
             border-bottom: 1px solid rgba(255,255,255,0.15);
-            color: #e2e8f0; font-size: 15px;
-            font-family: 'Poppins', sans-serif;
+            color: #2c2c2e; font-size: 15px;
+            font-family: 'Inter', sans-serif;
             outline: none; padding: 0 40px 0 0;
             transition: border-color 0.2s;
           }
-          .admin-key-input:focus { border-bottom-color: #89253E; }
+          .admin-key-input:focus { border-bottom-color: #a2a5ab; }
           .admin-access-btn {
             width: 100%; height: 50px; border: none; border-radius: 10px;
-            background: linear-gradient(135deg, #89253E, #3A6186);
+            background: linear-gradient(135deg, #a2a5ab, #18191a);
             color: #fff; font-size: 16px; font-weight: 600; cursor: pointer;
-            font-family: 'Poppins', sans-serif;
+            font-family: 'Inter', sans-serif;
             display: flex; align-items: center; justify-content: center; gap: 9px;
-            box-shadow: 0 4px 20px rgba(137,37,62,0.4);
+            box-shadow: 0 4px 20px rgba(24,25,26,0.6);
             transition: transform 0.15s, box-shadow 0.2s;
           }
-          .admin-access-btn:hover { transform: translateY(-1px); box-shadow: 0 8px 28px rgba(137,37,62,0.5); }
+          .admin-access-btn:hover { transform: translateY(-1px); box-shadow: 0 8px 28px rgba(24,25,26,0.7); }
 
           /* Hide left panel on small screens */
           @media (max-width: 700px) {
@@ -333,7 +333,7 @@ const AdminDashboard = () => {
               ))}
               <div className="admin-login-logo-row">
                 <i className="fa-solid fa-shield-halved" style={{ fontSize: 22, color: "rgba(255,255,255,0.9)" }}></i>
-                <span style={{ fontSize: 18, fontWeight: 700, color: "#fff", letterSpacing: "0.5px" }}>Trevio</span>
+                <span style={{ fontSize: 18, fontWeight: 700, color: "#fff", letterSpacing: "0.5px" }}>DREAM PC BUILD</span>
               </div>
               <div style={{ position: "relative", zIndex: 2, color: "#fff" }}>
                 <h2 style={{ fontSize: 30, fontWeight: 700, lineHeight: 1.25, marginBottom: 14, color: "#fff" }}>Admin<br />Control Panel</h2>
@@ -361,10 +361,10 @@ const AdminDashboard = () => {
             <div className="admin-login-right">
               <div style={{ width: "100%", maxWidth: 340 }}>
                 <div style={{ textAlign: "center", marginBottom: 36 }}>
-                  <div style={{ width: 62, height: 62, borderRadius: "50%", background: "linear-gradient(135deg, #89253E, #3A6186)", display: "flex", alignItems: "center", justifyContent: "center", margin: "0 auto 18px", boxShadow: "0 4px 18px rgba(137,37,62,0.35)" }}>
+                  <div style={{ width: 62, height: 62, borderRadius: "50%", background: "linear-gradient(135deg, #a2a5ab, #18191a)", display: "flex", alignItems: "center", justifyContent: "center", margin: "0 auto 18px", boxShadow: "0 4px 18px rgba(24,25,26,0.55)" }}>
                     <i className="fa-solid fa-shield-halved" style={{ fontSize: 24, color: "#fff" }}></i>
                   </div>
-                  <h2 style={{ fontSize: 28, fontWeight: 300, color: "#e2e8f0", letterSpacing: "0.5px", marginBottom: 6 }}>Admin Portal</h2>
+                  <h2 style={{ fontSize: 28, fontWeight: 300, color: "#2c2c2e", letterSpacing: "0.5px", marginBottom: 6 }}>Admin Portal</h2>
                   <p style={{ fontSize: 13, color: "rgba(255,255,255,0.4)" }}>Enter your secret key to continue</p>
                 </div>
 
@@ -376,7 +376,7 @@ const AdminDashboard = () => {
 
                 <div style={{ marginBottom: 28 }}>
                   <div style={{ fontSize: 12, fontWeight: 500, color: "#a0aec0", display: "flex", alignItems: "center", gap: 7, marginBottom: 8 }}>
-                    <i className="fa-solid fa-key" style={{ color: "#89253E", fontSize: 11 }}></i> Admin Secret Key
+                    <i className="fa-solid fa-key" style={{ color: "#a2a5ab", fontSize: 11 }}></i> Admin Secret Key
                   </div>
                   <div style={{ position: "relative" }}>
                     <input
@@ -410,35 +410,35 @@ const AdminDashboard = () => {
   return (
     <>
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
         @import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css');
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-        html, body, #root { height: 100%; width: 100%; font-family: 'Poppins', sans-serif; }
+        html, body, #root { height: 100%; width: 100%; font-family: 'Inter', sans-serif; }
         body { overflow-x: hidden; }
 
-        .admin-page { display: flex; height: 100vh; width: 100vw; background: #f0f4f8; font-family: 'Poppins', sans-serif; overflow: hidden; position: relative; }
+        .admin-page { display: flex; height: 100vh; width: 100vw; background: #111112; font-family: 'Inter', sans-serif; overflow: hidden; position: relative; }
 
         /* ── SIDEBAR ── */
         .admin-sidebar {
           width: 240px; min-width: 240px; height: 100vh;
-          background: linear-gradient(180deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+          background: linear-gradient(180deg, #18191a 0%, #111112 50%, #0a0a0b 100%);
           display: flex; flex-direction: column; flex-shrink: 0;
           box-shadow: 4px 0 20px rgba(0,0,0,0.15);
           transition: transform 0.3s ease;
           z-index: 100;
         }
         .admin-sidebar-logo { padding: 24px 20px 18px; border-bottom: 1px solid rgba(255,255,255,0.08); display: flex; align-items: center; gap: 12px; }
-        .admin-sidebar-logo-icon { width: 38px; height: 38px; border-radius: 10px; background: linear-gradient(135deg, #89253E, #3A6186); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+        .admin-sidebar-logo-icon { width: 38px; height: 38px; border-radius: 10px; background: linear-gradient(135deg, #a2a5ab, #18191a); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
         .admin-sidebar-logo-icon i { font-size: 17px; color: #fff; }
         .admin-sidebar-logo-text h2 { font-size: 15px; font-weight: 700; color: #fff; }
         .admin-sidebar-logo-text p { font-size: 11px; color: rgba(255,255,255,0.4); }
         .admin-nav { flex: 1; padding: 14px 10px; display: flex; flex-direction: column; gap: 4; }
         .admin-nav-item { display: flex; align-items: center; gap: 12px; padding: 11px 14px; border-radius: 12px; cursor: pointer; color: rgba(255,255,255,0.5); font-size: 14px; font-weight: 500; transition: all 0.2s; border: 1px solid transparent; }
         .admin-nav-item:hover { background: rgba(255,255,255,0.07); color: rgba(255,255,255,0.85); }
-        .admin-nav-item.active { background: linear-gradient(135deg, rgba(137,37,62,0.3), rgba(58,97,134,0.3)); color: #fff; border-color: rgba(137,37,62,0.3); }
+        .admin-nav-item.active { background: linear-gradient(135deg, rgba(24,25,26,0.5), rgba(162,165,171,0.15)); color: #fff; border-color: rgba(24,25,26,0.5); }
         .admin-nav-item i { width: 18px; text-align: center; font-size: 15px; flex-shrink: 0; }
         .admin-sidebar-footer { padding: 14px 10px; border-top: 1px solid rgba(255,255,255,0.08); }
-        .admin-logout-btn { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 10px; cursor: pointer; color: rgba(255,255,255,0.4); font-size: 13px; width: 100%; border: none; background: transparent; font-family: 'Poppins', sans-serif; transition: all 0.2s; }
+        .admin-logout-btn { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 10px; cursor: pointer; color: rgba(255,255,255,0.4); font-size: 13px; width: 100%; border: none; background: transparent; font-family: 'Inter', sans-serif; transition: all 0.2s; }
         .admin-logout-btn:hover { background: rgba(197,48,48,0.15); color: #fc8181; }
 
         /* Sidebar overlay on mobile */
@@ -446,59 +446,59 @@ const AdminDashboard = () => {
 
         /* ── MAIN ── */
         .admin-main { flex: 1; display: flex; flex-direction: column; overflow: hidden; min-width: 0; }
-        .admin-topbar { background: #fff; padding: 14px 20px; border-bottom: 1px solid #e8edf2; display: flex; align-items: center; justify-content: space-between; box-shadow: 0 2px 8px rgba(0,0,0,0.04); flex-shrink: 0; gap: 12px; }
+        .admin-topbar { background: #111112; padding: 14px 20px; border-bottom: 1px solid #2c2c2e; display: flex; align-items: center; justify-content: space-between; box-shadow: 0 2px 8px rgba(0,0,0,0.04); flex-shrink: 0; gap: 12px; }
         .admin-topbar-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
-        .admin-menu-btn { width: 36px; height: 36px; border-radius: 10px; border: none; background: #f0f4f8; color: #4a5568; font-size: 16px; cursor: pointer; display: none; align-items: center; justify-content: center; flex-shrink: 0; }
-        .admin-topbar-title { font-size: 18px; font-weight: 700; color: #1a202c; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .admin-topbar-sub { font-size: 12px; color: #718096; margin-top: 2px; }
-        .admin-refresh-btn { display: flex; align-items: center; gap: 7px; padding: 8px 14px; border-radius: 10px; border: 1.5px solid #e2e8f0; background: #fff; color: #4a5568; font-size: 13px; font-weight: 600; cursor: pointer; font-family: 'Poppins', sans-serif; transition: all 0.2s; white-space: nowrap; flex-shrink: 0; }
-        .admin-refresh-btn:hover { border-color: #89253E; color: #89253E; }
+        .admin-menu-btn { width: 36px; height: 36px; border-radius: 10px; border: none; background: #111112; color: #a2a5ab; font-size: 16px; cursor: pointer; display: none; align-items: center; justify-content: center; flex-shrink: 0; }
+        .admin-topbar-title { font-size: 18px; font-weight: 700; color: #e1e6f0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .admin-topbar-sub { font-size: 12px; color: #6b6f78; margin-top: 2px; }
+        .admin-refresh-btn { display: flex; align-items: center; gap: 7px; padding: 8px 14px; border-radius: 10px; border: 1.5px solid #2c2c2e; background: #18191a; color: #a2a5ab; font-size: 13px; font-weight: 600; cursor: pointer; font-family: 'Inter', sans-serif; transition: all 0.2s; white-space: nowrap; flex-shrink: 0; }
+        .admin-refresh-btn:hover { border-color: #a2a5ab; color: #a2a5ab; }
         .admin-refresh-btn span { display: inline; }
 
         .admin-content { flex: 1; overflow-y: auto; padding: 20px; }
         .admin-content::-webkit-scrollbar { width: 4px; }
-        .admin-content::-webkit-scrollbar-thumb { background: #e2e8f0; border-radius: 4px; }
+        .admin-content::-webkit-scrollbar-thumb { background: #2c2c2e; border-radius: 4px; }
 
         /* ── STATS GRID ── */
         .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 24px; }
-        .stat-card { background: #fff; border-radius: 16px; padding: 20px; box-shadow: 0 2px 12px rgba(0,0,0,0.06); display: flex; flex-direction: column; gap: 10px; border-left: 4px solid transparent; transition: transform 0.2s, box-shadow 0.2s; }
+        .stat-card { background: #1c1c1e; border-radius: 16px; padding: 20px; box-shadow: 0 2px 12px rgba(0,0,0,0.06); display: flex; flex-direction: column; gap: 10px; border-left: 4px solid transparent; transition: transform 0.2s, box-shadow 0.2s; }
         .stat-card:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,0.1); }
         .stat-card-top { display: flex; align-items: center; justify-content: space-between; }
         .stat-card-label { font-size: 11px; font-weight: 600; color: #a0aec0; text-transform: uppercase; letter-spacing: 0.5px; }
         .stat-card-icon { width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
         .stat-card-icon i { font-size: 17px; color: #fff; }
-        .stat-card-value { font-size: 28px; font-weight: 700; color: #1a202c; line-height: 1; }
+        .stat-card-value { font-size: 28px; font-weight: 700; color: #e1e6f0; line-height: 1; }
         .stat-card-sub { font-size: 12px; color: #48bb78; display: flex; align-items: center; gap: 4px; }
 
         /* ── CHARTS ── */
         .charts-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 24px; }
-        .chart-card { background: #fff; border-radius: 16px; padding: 20px; box-shadow: 0 2px 12px rgba(0,0,0,0.06); }
-        .chart-title { font-size: 14px; font-weight: 700; color: #1a202c; margin-bottom: 4px; }
+        .chart-card { background: #1c1c1e; border-radius: 16px; padding: 20px; box-shadow: 0 2px 12px rgba(0,0,0,0.06); }
+        .chart-title { font-size: 14px; font-weight: 700; color: #e1e6f0; margin-bottom: 4px; }
         .chart-sub { font-size: 12px; color: #a0aec0; margin-bottom: 14px; }
 
         /* ── TABLE ── */
-        .admin-table-card { background: #fff; border-radius: 16px; box-shadow: 0 2px 12px rgba(0,0,0,0.06); overflow: hidden; }
-        .admin-table-header { padding: 16px 20px; border-bottom: 1px solid #f0f4f8; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-        .admin-table-title { font-size: 15px; font-weight: 700; color: #1a202c; }
+        .admin-table-card { background: #1c1c1e; border-radius: 16px; box-shadow: 0 2px 12px rgba(0,0,0,0.06); overflow: hidden; }
+        .admin-table-header { padding: 16px 20px; border-bottom: 1px solid #1c1c1e; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+        .admin-table-title { font-size: 15px; font-weight: 700; color: #e1e6f0; }
         .admin-search-wrap { position: relative; }
         .admin-search-wrap i { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); color: #a0aec0; font-size: 12px; }
-        .admin-search-input { height: 36px; padding: 0 12px 0 32px; border-radius: 10px; border: 1.5px solid #e2e8f0; font-size: 13px; outline: none; background: #f8fafc; color: #2d3748; font-family: 'Poppins', sans-serif; width: 200px; }
-        .admin-search-input:focus { border-color: #89253E; }
+        .admin-search-input { height: 36px; padding: 0 12px 0 32px; border-radius: 10px; border: 1.5px solid #2c2c2e; font-size: 13px; outline: none; background: #18191a; color: #d1d5db; font-family: 'Inter', sans-serif; width: 200px; }
+        .admin-search-input:focus { border-color: #a2a5ab; }
 
         /* Table scroll wrapper for mobile */
         .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
         .table-scroll::-webkit-scrollbar { height: 4px; }
-        .table-scroll::-webkit-scrollbar-thumb { background: #e2e8f0; border-radius: 4px; }
+        .table-scroll::-webkit-scrollbar-thumb { background: #2c2c2e; border-radius: 4px; }
 
         table { width: 100%; border-collapse: collapse; min-width: 600px; }
-        th { padding: 11px 16px; text-align: left; font-size: 11px; font-weight: 700; color: #a0aec0; text-transform: uppercase; letter-spacing: 0.5px; background: #f8fafc; border-bottom: 1px solid #f0f4f8; white-space: nowrap; }
-        td { padding: 12px 16px; font-size: 13px; color: #2d3748; border-bottom: 1px solid #f7f9fc; vertical-align: middle; }
+        th { padding: 11px 16px; text-align: left; font-size: 11px; font-weight: 700; color: #a0aec0; text-transform: uppercase; letter-spacing: 0.5px; background: #18191a; border-bottom: 1px solid #1c1c1e; white-space: nowrap; }
+        td { padding: 12px 16px; font-size: 13px; color: #d1d5db; border-bottom: 1px solid #f7f9fc; vertical-align: middle; }
         tr:last-child td { border-bottom: none; }
-        tr:hover td { background: #fafbfc; }
+        tr:hover td { background: #1e1e20; }
 
         .user-cell { display: flex; align-items: center; gap: 10px; }
         .user-cell img { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
-        .user-cell-name { font-size: 13px; font-weight: 600; color: #2d3748; white-space: nowrap; }
+        .user-cell-name { font-size: 13px; font-weight: 600; color: #d1d5db; white-space: nowrap; }
         .user-cell-email { font-size: 11px; color: #a0aec0; white-space: nowrap; }
 
         .badge { padding: 3px 9px; border-radius: 20px; font-size: 11px; font-weight: 600; white-space: nowrap; }
@@ -512,18 +512,18 @@ const AdminDashboard = () => {
         .del-btn:hover { background: #e53e3e; color: #fff; }
 
         /* ── PAGINATION ── */
-        .pagination { display: flex; align-items: center; justify-content: space-between; padding: 12px 20px; border-top: 1px solid #f0f4f8; flex-wrap: wrap; gap: 10px; }
-        .pagination-info { font-size: 12px; color: #718096; }
+        .pagination { display: flex; align-items: center; justify-content: space-between; padding: 12px 20px; border-top: 1px solid #1c1c1e; flex-wrap: wrap; gap: 10px; }
+        .pagination-info { font-size: 12px; color: #6b6f78; }
         .page-btns { display: flex; gap: 5px; flex-wrap: wrap; }
-        .page-btn { width: 32px; height: 32px; border-radius: 8px; border: 1.5px solid #e2e8f0; background: #fff; color: #4a5568; font-size: 12px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.2s; font-family: 'Poppins', sans-serif; }
-        .page-btn:hover { border-color: #89253E; color: #89253E; }
-        .page-btn.active { background: linear-gradient(135deg, #89253E, #3A6186); color: #fff; border-color: transparent; }
+        .page-btn { width: 32px; height: 32px; border-radius: 8px; border: 1.5px solid #2c2c2e; background: #18191a; color: #a2a5ab; font-size: 12px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.2s; font-family: 'Inter', sans-serif; }
+        .page-btn:hover { border-color: #a2a5ab; color: #a2a5ab; }
+        .page-btn.active { background: linear-gradient(135deg, #a2a5ab, #18191a); color: #fff; border-color: transparent; }
         .page-btn:disabled { opacity: 0.4; cursor: not-allowed; }
 
         /* ── BULK BAR ── */
-        .bulk-bar { background: linear-gradient(135deg, #89253E, #3A6186); padding: 10px 20px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+        .bulk-bar { background: linear-gradient(135deg, #a2a5ab, #18191a); padding: 10px 20px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
         .bulk-bar span { font-size: 13px; font-weight: 600; color: #fff; }
-        .bulk-del-btn { display: flex; align-items: center; gap: 7px; padding: 7px 14px; border-radius: 8px; border: none; background: rgba(255,255,255,0.2); color: #fff; font-size: 13px; font-weight: 600; cursor: pointer; font-family: 'Poppins', sans-serif; transition: background 0.2s; }
+        .bulk-del-btn { display: flex; align-items: center; gap: 7px; padding: 7px 14px; border-radius: 8px; border: none; background: rgba(255,255,255,0.2); color: #fff; font-size: 13px; font-weight: 600; cursor: pointer; font-family: 'Inter', sans-serif; transition: background 0.2s; }
         .bulk-del-btn:hover { background: rgba(255,255,255,0.35); }
 
         /* ── MSG CELLS ── */
@@ -602,7 +602,7 @@ const AdminDashboard = () => {
             </div>
             <div className="admin-sidebar-logo-text">
               <h2>Admin</h2>
-              <p>Trevio</p>
+              <p>DREAM PC BUILD</p>
             </div>
           </div>
           <nav className="admin-nav">
@@ -663,9 +663,9 @@ const AdminDashboard = () => {
               <>
                 <div className="stats-grid">
                   {[
-                    { label: "Total Users",    value: stats.totalUsers,    sub: `+${stats.newUsersToday} today`,    icon: "fa-solid fa-users",     color: "#89253E", bg: "linear-gradient(135deg, #89253E, #b03060)" },
+                    { label: "Total Users",    value: stats.totalUsers,    sub: `+${stats.newUsersToday} today`,    icon: "fa-solid fa-users",     color: "#a2a5ab", bg: "linear-gradient(135deg, #a2a5ab, #18191a)" },
                     { label: "Active Now",     value: stats.activeUsers,   sub: "currently online",                icon: "fa-solid fa-circle",    color: "#48bb78", bg: "linear-gradient(135deg, #38a169, #48bb78)" },
-                    { label: "Total Messages", value: stats.totalMessages, sub: `+${stats.newMessagesToday} today`, icon: "fa-solid fa-comments",  color: "#3A6186", bg: "linear-gradient(135deg, #3A6186, #5a8fc4)" },
+                    { label: "Total Messages", value: stats.totalMessages, sub: `+${stats.newMessagesToday} today`, icon: "fa-solid fa-comments",  color: "#4a4d52", bg: "linear-gradient(135deg, #4a4d52, #6b6f78)" },
                     { label: "New Today",      value: stats.newUsersToday, sub: "new registrations",               icon: "fa-solid fa-user-plus", color: "#ed8936", bg: "linear-gradient(135deg, #ed8936, #f6ad55)" },
                   ].map((s, i) => (
                     <div key={i} className="stat-card" style={{ borderLeftColor: s.color }}>
@@ -687,12 +687,12 @@ const AdminDashboard = () => {
                   <div className="chart-card">
                     <div className="chart-title">User Registrations</div>
                     <div className="chart-sub">Last 7 days</div>
-                    <MiniBarChart data={stats.userGrowth} valueKey="users" color="linear-gradient(to top, #89253E, #e94560)" />
+                    <MiniBarChart data={stats.userGrowth} valueKey="users" color="linear-gradient(to top, #a2a5ab, #e94560)" />
                   </div>
                   <div className="chart-card">
                     <div className="chart-title">Message Activity</div>
                     <div className="chart-sub">Last 7 days</div>
-                    <MiniBarChart data={stats.messageActivity} valueKey="messages" color="linear-gradient(to top, #3A6186, #5a8fc4)" />
+                    <MiniBarChart data={stats.messageActivity} valueKey="messages" color="linear-gradient(to top, #4a4d52, #5a8fc4)" />
                   </div>
                 </div>
 
@@ -707,8 +707,8 @@ const AdminDashboard = () => {
                         <tr><td>Total Registered Users</td><td><strong>{stats.totalUsers}</strong></td><td>All time</td></tr>
                         <tr><td>Currently Online</td><td><strong style={{ color: "#48bb78" }}>{stats.activeUsers}</strong></td><td>Active now</td></tr>
                         <tr><td>Total Messages Sent</td><td><strong>{stats.totalMessages}</strong></td><td>All time</td></tr>
-                        <tr><td>New Users Today</td><td><strong style={{ color: "#89253E" }}>{stats.newUsersToday}</strong></td><td>Registered today</td></tr>
-                        <tr><td>Messages Today</td><td><strong style={{ color: "#3A6186" }}>{stats.newMessagesToday}</strong></td><td>Sent today</td></tr>
+                        <tr><td>New Users Today</td><td><strong style={{ color: "#a2a5ab" }}>{stats.newUsersToday}</strong></td><td>Registered today</td></tr>
+                        <tr><td>Messages Today</td><td><strong style={{ color: "#4a4d52" }}>{stats.newMessagesToday}</strong></td><td>Sent today</td></tr>
                         <tr><td>Offline Users</td><td><strong>{stats.totalUsers - stats.activeUsers}</strong></td><td>Not currently active</td></tr>
                       </tbody>
                     </table>
@@ -743,7 +743,7 @@ const AdminDashboard = () => {
                             <tr key={u._id}>
                               <td>
                                 <div className="user-cell">
-                                  <img src={u.avatar || `https://ui-avatars.com/api/?name=${u.firstName}+${u.lastName}&background=89253E&color=fff`} alt="" />
+                                  <img src={u.avatar || `https://ui-avatars.com/api/?name=${u.firstName}+${u.lastName}&background=a2a5ab&color=fff`} alt="" />
                                   <div>
                                     <div className="user-cell-name">{u.firstName} {u.lastName}</div>
                                     <div className="user-cell-email">{u.email}</div>
@@ -819,13 +819,13 @@ const AdminDashboard = () => {
                               <td><input type="checkbox" checked={selectedMsgs.includes(m._id)} onChange={() => toggleSelectMsg(m._id)} /></td>
                               <td>
                                 <div className="msg-from">
-                                  <img src={m.senderId?.avatar || `https://ui-avatars.com/api/?name=${m.senderId?.firstName}&background=89253E&color=fff`} alt="" />
+                                  <img src={m.senderId?.avatar || `https://ui-avatars.com/api/?name=${m.senderId?.firstName}&background=a2a5ab&color=fff`} alt="" />
                                   <span style={{ fontSize: 13, fontWeight: 600, whiteSpace: "nowrap" }}>{m.senderId?.firstName} {m.senderId?.lastName}</span>
                                 </div>
                               </td>
                               <td>
                                 <div className="msg-from">
-                                  <img src={m.receiverId?.avatar || `https://ui-avatars.com/api/?name=${m.receiverId?.firstName}&background=3A6186&color=fff`} alt="" />
+                                  <img src={m.receiverId?.avatar || `https://ui-avatars.com/api/?name=${m.receiverId?.firstName}&background=4a4d52&color=fff`} alt="" />
                                   <span style={{ fontSize: 13, whiteSpace: "nowrap" }}>{m.receiverId?.firstName} {m.receiverId?.lastName}</span>
                                 </div>
                               </td>
@@ -875,19 +875,19 @@ const AdminDashboard = () => {
 };
 
 const mS = {
-  overlay: { position: "fixed", inset: 0, zIndex: 300, background: "rgba(0,0,0,0.5)", backdropFilter: "blur(4px)", display: "flex", alignItems: "center", justifyContent: "center", padding: 20 },
-  modal: { background: "#fff", borderRadius: 20, width: "100%", maxWidth: 500, boxShadow: "0 24px 80px rgba(0,0,0,0.25)", overflow: "hidden" },
-  modalHeader: { padding: "20px 24px 16px", display: "flex", alignItems: "center", gap: 12, borderBottom: "1px solid #f0f4f8" },
-  closeX: { marginLeft: "auto", width: 30, height: 30, borderRadius: "50%", border: "none", background: "#f0f4f8", color: "#718096", cursor: "pointer", fontSize: 13, display: "flex", alignItems: "center", justifyContent: "center" },
+  overlay: { position: "fixed", inset: 0, zIndex: 300, background: "rgba(0,0,0,0.6)", backdropFilter: "blur(4px)", display: "flex", alignItems: "center", justifyContent: "center", padding: 20 },
+  modal: { background: "#1c1c1e", borderRadius: 20, width: "100%", maxWidth: 500, boxShadow: "0 24px 80px rgba(0,0,0,0.5)", overflow: "hidden", border: "1px solid #2c2c2e" },
+  modalHeader: { padding: "20px 24px 16px", display: "flex", alignItems: "center", gap: 12, borderBottom: "1px solid #2c2c2e" },
+  closeX: { marginLeft: "auto", width: 30, height: 30, borderRadius: "50%", border: "none", background: "#2c2c2e", color: "#a2a5ab", cursor: "pointer", fontSize: 13, display: "flex", alignItems: "center", justifyContent: "center" },
   formRow: { display: "flex", gap: 12 },
   formField: { display: "flex", flexDirection: "column", gap: 6, flex: 1 },
-  formLabel: { fontSize: 12, fontWeight: 600, color: "#4a5568" },
-  formInput: { height: 42, padding: "0 12px", borderRadius: 10, border: "2px solid #e2e8f0", fontSize: 14, outline: "none", fontFamily: "'Poppins', sans-serif", color: "#2d3748", background: "#f8fafc", width: "100%" },
-  errBox: { background: "#fff5f5", border: "1px solid #fed7d7", color: "#c53030", padding: "10px 14px", borderRadius: 8, fontSize: 13 },
-  cancelBtn: { flex: 1, height: 42, borderRadius: 10, border: "2px solid #e2e8f0", background: "#fff", color: "#718096", fontSize: 14, fontWeight: 600, cursor: "pointer", fontFamily: "'Poppins', sans-serif" },
-  saveBtn: { flex: 2, height: 42, borderRadius: 10, border: "none", background: "linear-gradient(135deg, #89253E, #3A6186)", color: "#fff", fontSize: 14, fontWeight: 600, cursor: "pointer", fontFamily: "'Poppins', sans-serif" },
-  dangerBtn: { flex: 2, height: 42, borderRadius: 10, border: "none", background: "linear-gradient(135deg, #e53e3e, #c53030)", color: "#fff", fontSize: 14, fontWeight: 600, cursor: "pointer", fontFamily: "'Poppins', sans-serif" },
-  confirmBtn: { flex: 2, height: 42, borderRadius: 10, border: "none", background: "linear-gradient(135deg, #38a169, #276749)", color: "#fff", fontSize: 14, fontWeight: 600, cursor: "pointer", fontFamily: "'Poppins', sans-serif" },
+  formLabel: { fontSize: 12, fontWeight: 600, color: "#a2a5ab" },
+  formInput: { height: 42, padding: "0 12px", borderRadius: 10, border: "2px solid #2c2c2e", fontSize: 14, outline: "none", fontFamily: "'Inter', sans-serif", color: "#e1e6f0", background: "#111112", width: "100%" },
+  errBox: { background: "rgba(220,50,50,0.1)", border: "1px solid rgba(220,50,50,0.25)", color: "#fc8181", padding: "10px 14px", borderRadius: 8, fontSize: 13 },
+  cancelBtn: { flex: 1, height: 42, borderRadius: 10, border: "2px solid #2c2c2e", background: "#1c1c1e", color: "#a2a5ab", fontSize: 14, fontWeight: 600, cursor: "pointer", fontFamily: "'Inter', sans-serif" },
+  saveBtn: { flex: 2, height: 42, borderRadius: 10, border: "none", background: "linear-gradient(135deg, #a2a5ab, #18191a)", color: "#e1e6f0", fontSize: 14, fontWeight: 600, cursor: "pointer", fontFamily: "'Inter', sans-serif" },
+  dangerBtn: { flex: 2, height: 42, borderRadius: 10, border: "none", background: "linear-gradient(135deg, #e53e3e, #c53030)", color: "#fff", fontSize: 14, fontWeight: 600, cursor: "pointer", fontFamily: "'Inter', sans-serif" },
+  confirmBtn: { flex: 2, height: 42, borderRadius: 10, border: "none", background: "linear-gradient(135deg, #38a169, #276749)", color: "#fff", fontSize: 14, fontWeight: 600, cursor: "pointer", fontFamily: "'Inter', sans-serif" },
 };
 
 export default AdminDashboard;

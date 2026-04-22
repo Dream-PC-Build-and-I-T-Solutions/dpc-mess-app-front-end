@@ -494,7 +494,7 @@ const Chat = ({ inlineUserId, inlineChatUser, onBack }) => {
     const el = replyRefs.current[msgId];
     if (el) {
       el.scrollIntoView({ behavior: "smooth", block: "center" });
-      el.style.background = "rgba(137,37,62,0.12)";
+      el.style.background = "rgba(162,165,171,0.08)";
       setTimeout(() => { el.style.background = ""; }, 1500);
     }
   };
@@ -579,7 +579,7 @@ const Chat = ({ inlineUserId, inlineChatUser, onBack }) => {
   const handleBack = () => { if (onBack) onBack(); else navigate("/users"); };
   const isOnline = chatUser?.status === "Active now";
   const getAvatar = (u, size = 40) =>
-    u?.avatar || `https://ui-avatars.com/api/?name=${u?.firstName}+${u?.lastName}&background=3A6186&color=fff&size=${size}`;
+    u?.avatar || `https://ui-avatars.com/api/?name=${u?.firstName}+${u?.lastName}&background=4a4d52&color=fff&size=${size}`;
 
   const lastOutgoingMsg = [...messages].reverse().find(m => {
     const sid = m.senderId?._id || m.senderId;
@@ -614,12 +614,12 @@ const Chat = ({ inlineUserId, inlineChatUser, onBack }) => {
           </a>
         )}
         {hasFile && msg.fileType !== "image" && (
-          <a href={msg.fileUrl} target="_blank" rel="noopener noreferrer" style={{ display: "flex", alignItems: "center", gap: 10, background: isOutgoing ? "rgba(255,255,255,0.15)" : "rgba(58,97,134,0.08)", padding: "10px 14px", borderRadius: 10, textDecoration: "none", marginBottom: hasText ? 8 : 0, border: isOutgoing ? "1px solid rgba(255,255,255,0.2)" : "1px solid #e2e8f0" }}>
-            <div style={{ width: 38, height: 38, borderRadius: 8, flexShrink: 0, background: isOutgoing ? "rgba(255,255,255,0.2)" : "rgba(58,97,134,0.1)", display: "flex", alignItems: "center", justifyContent: "center" }}>
-              <i className={`fa-solid ${msg.fileType === "video" ? "fa-video" : msg.fileType === "audio" ? "fa-music" : "fa-file"}`} style={{ fontSize: 16, color: isOutgoing ? "#fff" : "#3A6186" }}></i>
+          <a href={msg.fileUrl} target="_blank" rel="noopener noreferrer" style={{ display: "flex", alignItems: "center", gap: 10, background: isOutgoing ? "rgba(255,255,255,0.15)" : "rgba(162,165,171,0.06)", padding: "10px 14px", borderRadius: 10, textDecoration: "none", marginBottom: hasText ? 8 : 0, border: isOutgoing ? "1px solid rgba(255,255,255,0.2)" : "1px solid #2c2c2e" }}>
+            <div style={{ width: 38, height: 38, borderRadius: 8, flexShrink: 0, background: isOutgoing ? "rgba(255,255,255,0.2)" : "rgba(162,165,171,0.07)", display: "flex", alignItems: "center", justifyContent: "center" }}>
+              <i className={`fa-solid ${msg.fileType === "video" ? "fa-video" : msg.fileType === "audio" ? "fa-music" : "fa-file"}`} style={{ fontSize: 16, color: isOutgoing ? "#fff" : "#4a4d52" }}></i>
             </div>
             <div style={{ minWidth: 0 }}>
-              <div style={{ fontSize: 13, fontWeight: 600, color: isOutgoing ? "#fff" : "#2d3748", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis", maxWidth: 160 }}>{msg.fileName || "File"}</div>
+              <div style={{ fontSize: 13, fontWeight: 600, color: isOutgoing ? "#fff" : "#d1d5db", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis", maxWidth: 160 }}>{msg.fileName || "File"}</div>
               <div style={{ fontSize: 11, color: isOutgoing ? "rgba(255,255,255,0.7)" : "#a0aec0" }}>Tap to download</div>
             </div>
             <i className="fa-solid fa-download" style={{ fontSize: 14, color: isOutgoing ? "rgba(255,255,255,0.7)" : "#a0aec0", flexShrink: 0 }}></i>
@@ -638,8 +638,8 @@ const Chat = ({ inlineUserId, inlineChatUser, onBack }) => {
     return (
       <div style={{ display: "flex", gap: 4, flexWrap: "wrap", marginTop: 4 }}>
         {Object.entries(grouped).map(([emoji, count]) => (
-          <button key={emoji} onClick={() => handleReact(msg._id, emoji)} style={{ display: "flex", alignItems: "center", gap: 3, background: "rgba(255,255,255,0.95)", border: "1px solid #e2e8f0", borderRadius: 20, padding: "2px 8px", fontSize: 13, cursor: "pointer", boxShadow: "0 1px 4px rgba(0,0,0,0.08)", fontFamily: "inherit" }}>
-            {emoji}{count > 1 && <span style={{ fontSize: 11, color: "#718096" }}>{count}</span>}
+          <button key={emoji} onClick={() => handleReact(msg._id, emoji)} style={{ display: "flex", alignItems: "center", gap: 3, background: "rgba(255,255,255,0.95)", border: "1px solid #2c2c2e", borderRadius: 20, padding: "2px 8px", fontSize: 13, cursor: "pointer", boxShadow: "0 1px 4px rgba(0,0,0,0.08)", fontFamily: "inherit" }}>
+            {emoji}{count > 1 && <span style={{ fontSize: 11, color: "#6b6f78" }}>{count}</span>}
           </button>
         ))}
       </div>
@@ -651,35 +651,35 @@ const Chat = ({ inlineUserId, inlineChatUser, onBack }) => {
   return (
     <>
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
         @import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css');
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-        .chat-panel { display: flex; flex-direction: column; height: 100vh; width: 100%; background: #f8fafc; overflow: hidden; font-family: 'Poppins', sans-serif; }
+        .chat-panel { display: flex; flex-direction: column; height: 100vh; width: 100%; background: #18191a; overflow: hidden; font-family: 'Inter', sans-serif; }
 
-        .chat-header { display: flex; align-items: center; justify-content: space-between; padding: 16px 28px; background: #fff; border-bottom: 1px solid #e8edf2; box-shadow: 0 2px 8px rgba(0,0,0,0.04); flex-shrink: 0; }
+        .chat-header { display: flex; align-items: center; justify-content: space-between; padding: 16px 28px; background: #111112; border-bottom: 1px solid #2c2c2e; box-shadow: 0 2px 8px rgba(0,0,0,0.04); flex-shrink: 0; }
         .chat-header-left { display: flex; align-items: center; gap: 14px; }
-        .chat-back-btn { width: 38px; height: 38px; border-radius: 10px; border: none; background: #f0f4f8; color: #4a5568; font-size: 15px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background 0.2s; flex-shrink: 0; }
-        .chat-back-btn:hover { background: #e2e8f0; }
+        .chat-back-btn { width: 38px; height: 38px; border-radius: 10px; border: none; background: #111112; color: #a2a5ab; font-size: 15px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background 0.2s; flex-shrink: 0; }
+        .chat-back-btn:hover { background: #2c2c2e; }
         .chat-header-user { display: flex; align-items: center; gap: 14px; }
         .chat-header-avatar-wrap { position: relative; }
-        .chat-header-avatar { width: 46px; height: 46px; border-radius: 50%; object-fit: cover; border: 2px solid #e8edf2; }
+        .chat-header-avatar { width: 46px; height: 46px; border-radius: 50%; object-fit: cover; border: 2px solid #2c2c2e; }
         .chat-header-status-dot { position: absolute; bottom: 1px; right: 1px; width: 12px; height: 12px; border-radius: 50%; border: 2px solid #fff; }
-        .chat-header-name { font-size: 16px; font-weight: 600; color: #2d3748; }
-        .chat-header-online { font-size: 12px; color: #718096; display: flex; align-items: center; gap: 5px; margin-top: 2px; }
+        .chat-header-name { font-size: 16px; font-weight: 600; color: #d1d5db; }
+        .chat-header-online { font-size: 12px; color: #6b6f78; display: flex; align-items: center; gap: 5px; margin-top: 2px; }
         .chat-header-actions { display: flex; gap: 8px; }
-        .chat-action-btn { width: 38px; height: 38px; border-radius: 10px; border: none; background: #f0f4f8; color: #718096; font-size: 15px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.2s; }
-        .chat-action-btn:hover { background: #e8edf2; color: #89253E; }
+        .chat-action-btn { width: 38px; height: 38px; border-radius: 10px; border: none; background: #111112; color: #6b6f78; font-size: 15px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all 0.2s; }
+        .chat-action-btn:hover { background: #2c2c2e; color: #a2a5ab; }
         .chat-action-btn.video-btn:hover { background: #ebf8ff; color: #3182ce; }
         .chat-action-btn.call-btn:hover  { background: #f0fff4; color: #38a169; }
 
         .chat-messages-area { flex: 1; overflow-y: auto; padding: 24px 28px 16px; display: flex; flex-direction: column; }
         .chat-messages-area::-webkit-scrollbar { width: 4px; }
-        .chat-messages-area::-webkit-scrollbar-thumb { background: #e2e8f0; border-radius: 4px; }
+        .chat-messages-area::-webkit-scrollbar-thumb { background: #2c2c2e; border-radius: 4px; }
 
         .chat-no-messages { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 60px 20px; }
-        .chat-no-messages-icon { width: 72px; height: 72px; border-radius: 50%; background: linear-gradient(135deg, rgba(137,37,62,0.08), rgba(58,97,134,0.08)); display: flex; align-items: center; justify-content: center; margin-bottom: 16px; }
-        .chat-no-messages-icon i { font-size: 32px; background: linear-gradient(135deg, #89253E, #3A6186); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .chat-no-messages-icon { width: 72px; height: 72px; border-radius: 50%; background: linear-gradient(135deg, rgba(162,165,171,0.06), rgba(162,165,171,0.06)); display: flex; align-items: center; justify-content: center; margin-bottom: 16px; }
+        .chat-no-messages-icon i { font-size: 32px; background: linear-gradient(135deg, #a2a5ab, #18191a); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
         .chat-no-messages p { font-size: 15px; color: #a0aec0; font-weight: 500; }
 
         .chat-msg-row { display: flex; align-items: flex-end; gap: 8px; margin-bottom: 2px; }
@@ -694,28 +694,28 @@ const Chat = ({ inlineUserId, inlineChatUser, onBack }) => {
         .chat-bubble-wrap:hover .chat-msg-actions { display: flex; }
         .chat-bubble-wrap.outgoing .chat-msg-actions { left: -82px; flex-direction: row-reverse; }
         .chat-bubble-wrap.incoming .chat-msg-actions { right: -82px; }
-        .chat-msg-action-btn { width: 30px; height: 30px; border-radius: 50%; border: 1px solid #e2e8f0; background: #fff; font-size: 13px; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 8px rgba(0,0,0,0.1); transition: transform 0.15s; color: #718096; }
-        .chat-msg-action-btn:hover { transform: scale(1.1); color: #89253E; }
+        .chat-msg-action-btn { width: 30px; height: 30px; border-radius: 50%; border: 1px solid #2c2c2e; background: #18191a; font-size: 13px; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 8px rgba(0,0,0,0.1); transition: transform 0.15s; color: #6b6f78; }
+        .chat-msg-action-btn:hover { transform: scale(1.1); color: #a2a5ab; }
 
         .chat-bubble { padding: 11px 16px; border-radius: 18px; word-break: break-word; box-shadow: 0 1px 4px rgba(0,0,0,0.07); line-height: 1.55; font-size: 14px; }
-        .chat-bubble.outgoing { background: linear-gradient(135deg, #89253E, #3A6186); color: #fff; border-bottom-right-radius: 4px; }
-        .chat-bubble.incoming { background: #fff; color: #2d3748; border-bottom-left-radius: 4px; border: 1px solid #e8edf2; }
+        .chat-bubble.outgoing { background: linear-gradient(135deg, #a2a5ab, #18191a); color: #e1e6f0; border-bottom-right-radius: 4px; }
+        .chat-bubble.incoming { background: #2c2c2e; color: #d1d5db; border-bottom-left-radius: 4px; border: 1px solid #2c2c2e; }
 
         .reply-preview-bubble { border-radius: 10px; padding: 8px 12px; margin-bottom: 8px; cursor: pointer; transition: opacity 0.2s; border-left: 3px solid; overflow: hidden; }
         .reply-preview-bubble:hover { opacity: 0.85; }
         .reply-preview-bubble.outgoing { background: rgba(255,255,255,0.15); border-left-color: rgba(255,255,255,0.6); }
-        .reply-preview-bubble.incoming { background: rgba(137,37,62,0.06); border-left-color: #89253E; }
+        .reply-preview-bubble.incoming { background: rgba(162,165,171,0.05); border-left-color: #a2a5ab; }
         .reply-preview-name { font-size: 12px; font-weight: 700; margin-bottom: 2px; display: flex; align-items: center; gap: 4px; }
         .reply-preview-bubble.outgoing .reply-preview-name { color: rgba(255,255,255,0.9); }
-        .reply-preview-bubble.incoming .reply-preview-name { color: #89253E; }
+        .reply-preview-bubble.incoming .reply-preview-name { color: #a2a5ab; }
         .reply-preview-text { font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 220px; }
         .reply-preview-bubble.outgoing .reply-preview-text { color: rgba(255,255,255,0.75); }
-        .reply-preview-bubble.incoming .reply-preview-text { color: #718096; }
+        .reply-preview-bubble.incoming .reply-preview-text { color: #6b6f78; }
         .reply-preview-img { width: 36px; height: 36px; border-radius: 6px; object-fit: cover; float: right; margin-left: 8px; }
 
         .chat-msg-highlight { border-radius: 12px; }
         .chat-msg-status { display: flex; align-items: center; justify-content: flex-end; gap: 4px; margin-top: 3px; margin-right: 4px; font-size: 11px; color: #a0aec0; }
-        .chat-msg-status.seen { color: #3A6186; }
+        .chat-msg-status.seen { color: #4a4d52; }
         .status-seen-icon { display: inline-flex; }
         .status-seen-icon .fa-check:last-child { margin-left: -5px; }
 
@@ -724,52 +724,52 @@ const Chat = ({ inlineUserId, inlineChatUser, onBack }) => {
         .chat-typing-dot:nth-child(2) { animation-delay: 0.2s; }
         .chat-typing-dot:nth-child(3) { animation-delay: 0.4s; }
 
-        .reaction-menu { position: fixed; z-index: 999; background: #fff; border-radius: 40px; padding: 8px 12px; display: flex; gap: 6px; box-shadow: 0 8px 32px rgba(0,0,0,0.18); border: 1px solid #f0f4f8; animation: reactionPop 0.2s ease; }
+        .reaction-menu { position: fixed; z-index: 999; background: #1c1c1e; border-radius: 40px; padding: 8px 12px; display: flex; gap: 6px; box-shadow: 0 8px 32px rgba(0,0,0,0.18); border: 1px solid #1c1c1e; animation: reactionPop 0.2s ease; }
         .reaction-btn { width: 36px; height: 36px; border-radius: 50%; border: none; background: transparent; font-size: 20px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: transform 0.15s; }
-        .reaction-btn:hover { transform: scale(1.25); background: #f0f4f8; }
+        .reaction-btn:hover { transform: scale(1.25); background: #111112; }
 
-        .reply-bar { background: #fff; border-top: 1px solid #e8edf2; padding: 10px 20px; display: flex; align-items: center; gap: 12px; flex-shrink: 0; animation: slideUp 0.2s ease; }
-        .reply-bar-indicator { width: 3px; border-radius: 3px; background: linear-gradient(135deg, #89253E, #3A6186); align-self: stretch; flex-shrink: 0; }
+        .reply-bar { background: #111112; border-top: 1px solid #2c2c2e; padding: 10px 20px; display: flex; align-items: center; gap: 12px; flex-shrink: 0; animation: slideUp 0.2s ease; }
+        .reply-bar-indicator { width: 3px; border-radius: 3px; background: linear-gradient(135deg, #a2a5ab, #18191a); align-self: stretch; flex-shrink: 0; }
         .reply-bar-content { flex: 1; min-width: 0; }
-        .reply-bar-name { font-size: 12px; font-weight: 700; color: #89253E; margin-bottom: 2px; display: flex; align-items: center; gap: 5px; }
-        .reply-bar-text { font-size: 12px; color: #718096; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .reply-bar-name { font-size: 12px; font-weight: 700; color: #a2a5ab; margin-bottom: 2px; display: flex; align-items: center; gap: 5px; }
+        .reply-bar-text { font-size: 12px; color: #6b6f78; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .reply-bar-img { width: 36px; height: 36px; border-radius: 8px; object-fit: cover; flex-shrink: 0; }
-        .reply-bar-close { width: 26px; height: 26px; border-radius: 50%; border: none; background: #f0f4f8; color: #a0aec0; font-size: 13px; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+        .reply-bar-close { width: 26px; height: 26px; border-radius: 50%; border: none; background: #111112; color: #a0aec0; font-size: 13px; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
         .reply-bar-close:hover { background: #fee2e2; color: #e53e3e; }
 
-        .attach-preview-bar { background: #fff; border-top: 1px solid #e8edf2; padding: 12px 20px; display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
-        .attach-preview-img { width: 64px; height: 64px; border-radius: 10px; object-fit: cover; border: 2px solid #89253E; }
+        .attach-preview-bar { background: #111112; border-top: 1px solid #2c2c2e; padding: 12px 20px; display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+        .attach-preview-img { width: 64px; height: 64px; border-radius: 10px; object-fit: cover; border: 2px solid #a2a5ab; }
         .attach-clear-btn { width: 28px; height: 28px; border-radius: 50%; border: none; background: #fee2e2; color: #e53e3e; font-size: 13px; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-left: auto; }
 
         .paste-preview-overlay { position: fixed; inset: 0; z-index: 500; background: rgba(0,0,0,0.6); backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; padding: 20px; }
-        .paste-preview-card { background: #fff; border-radius: 20px; padding: 28px; max-width: 480px; width: 100%; box-shadow: 0 24px 80px rgba(0,0,0,0.25); animation: chatFadeUp 0.3s ease; }
-        .paste-preview-title { font-size: 16px; font-weight: 700; color: #1a202c; margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
-        .paste-preview-img-el { width: 100%; max-height: 300px; object-fit: contain; border-radius: 12px; border: 1px solid #e2e8f0; margin-bottom: 16px; }
-        .paste-caption-input { width: 100%; height: 42px; padding: 0 14px; border-radius: 10px; border: 2px solid #e2e8f0; font-size: 14px; outline: none; font-family: 'Poppins', sans-serif; color: #2d3748; background: #f8fafc; margin-bottom: 16px; }
-        .paste-caption-input:focus { border-color: #89253E; background: #fff; }
+        .paste-preview-card { background: #1c1c1e; border-radius: 20px; padding: 28px; max-width: 480px; width: 100%; box-shadow: 0 24px 80px rgba(0,0,0,0.25); animation: chatFadeUp 0.3s ease; }
+        .paste-preview-title { font-size: 16px; font-weight: 700; color: #e1e6f0; margin-bottom: 16px; display: flex; align-items: center; gap: 8px; }
+        .paste-preview-img-el { width: 100%; max-height: 300px; object-fit: contain; border-radius: 12px; border: 1px solid #2c2c2e; margin-bottom: 16px; }
+        .paste-caption-input { width: 100%; height: 42px; padding: 0 14px; border-radius: 10px; border: 2px solid #2c2c2e; font-size: 14px; outline: none; font-family: 'Inter', sans-serif; color: #d1d5db; background: #18191a; margin-bottom: 16px; }
+        .paste-caption-input:focus { border-color: #a2a5ab; background: #18191a; }
         .paste-actions { display: flex; gap: 10px; }
-        .paste-cancel-btn { flex: 1; height: 44px; border-radius: 10px; border: 2px solid #e2e8f0; background: #fff; color: #718096; font-size: 14px; font-weight: 600; cursor: pointer; font-family: 'Poppins', sans-serif; }
-        .paste-send-btn { flex: 2; height: 44px; border-radius: 10px; border: none; background: linear-gradient(135deg, #89253E, #3A6186); color: #fff; font-size: 14px; font-weight: 600; cursor: pointer; font-family: 'Poppins', sans-serif; display: flex; align-items: center; justify-content: center; gap: 8px; }
+        .paste-cancel-btn { flex: 1; height: 44px; border-radius: 10px; border: 2px solid #2c2c2e; background: #18191a; color: #6b6f78; font-size: 14px; font-weight: 600; cursor: pointer; font-family: 'Inter', sans-serif; }
+        .paste-send-btn { flex: 2; height: 44px; border-radius: 10px; border: none; background: linear-gradient(135deg, #a2a5ab, #18191a); color: #fff; font-size: 14px; font-weight: 600; cursor: pointer; font-family: 'Inter', sans-serif; display: flex; align-items: center; justify-content: center; gap: 8px; }
         .paste-send-btn:disabled { opacity: 0.6; cursor: not-allowed; }
 
-        .chat-input-area { display: flex; align-items: center; gap: 10px; padding: 14px 20px; background: #fff; border-top: 1px solid #e8edf2; flex-shrink: 0; }
-        .chat-attach-btn { width: 40px; height: 40px; border-radius: 50%; border: none; background: #f0f4f8; color: #a0aec0; font-size: 16px; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: all 0.2s; }
-        .chat-attach-btn:hover { background: #e2e8f0; color: #89253E; }
+        .chat-input-area { display: flex; align-items: center; gap: 10px; padding: 14px 20px; background: #111112; border-top: 1px solid #2c2c2e; flex-shrink: 0; }
+        .chat-attach-btn { width: 40px; height: 40px; border-radius: 50%; border: none; background: #111112; color: #a0aec0; font-size: 16px; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: all 0.2s; }
+        .chat-attach-btn:hover { background: #2c2c2e; color: #a2a5ab; }
         .chat-input-wrap { flex: 1; position: relative; display: flex; align-items: center; }
-        .chat-message-input { width: 100%; height: 46px; padding: 0 48px 0 18px; border-radius: 23px; border: 2px solid #e2e8f0; font-size: 14px; outline: none; background: #f8fafc; color: #2d3748; font-family: 'Poppins', sans-serif; transition: all 0.2s; }
-        .chat-message-input:focus { border-color: #89253E; background: #fff; }
+        .chat-message-input { width: 100%; height: 46px; padding: 0 48px 0 18px; border-radius: 23px; border: 2px solid #2c2c2e; font-size: 14px; outline: none; background: #18191a; color: #d1d5db; font-family: 'Inter', sans-serif; transition: all 0.2s; }
+        .chat-message-input:focus { border-color: #a2a5ab; background: #18191a; }
         .chat-emoji-btn { position: absolute; right: 13px; background: none; border: none; color: #a0aec0; font-size: 18px; cursor: pointer; }
-        .chat-emoji-btn:hover { color: #89253E; }
-        .chat-send-btn { width: 46px; height: 46px; border-radius: 50%; border: none; background: linear-gradient(135deg, #89253E, #3A6186); color: #fff; font-size: 18px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; cursor: pointer; transition: all 0.2s; box-shadow: 0 3px 12px rgba(137,37,62,0.35); }
+        .chat-emoji-btn:hover { color: #a2a5ab; }
+        .chat-send-btn { width: 46px; height: 46px; border-radius: 50%; border: none; background: linear-gradient(135deg, #a2a5ab, #18191a); color: #fff; font-size: 18px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; cursor: pointer; transition: all 0.2s; box-shadow: 0 3px 12px rgba(24,25,26,0.55); }
         .chat-send-btn:hover:not(:disabled) { transform: scale(1.07); }
         .chat-send-btn:disabled { opacity: 0.45; cursor: not-allowed; box-shadow: none; }
-        .uploading-bar { background: linear-gradient(135deg, rgba(137,37,62,0.08), rgba(58,97,134,0.08)); padding: 8px 20px; font-size: 13px; color: #89253E; font-weight: 500; display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+        .uploading-bar { background: linear-gradient(135deg, rgba(162,165,171,0.06), rgba(162,165,171,0.06)); padding: 8px 20px; font-size: 13px; color: #a2a5ab; font-weight: 500; display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
 
         /* ══ CALL UI ══════════════════════════════════════════════════════ */
 
         /* Incoming call */
         .incoming-call-overlay { position: fixed; inset: 0; z-index: 900; background: rgba(0,0,0,0.75); backdrop-filter: blur(10px); display: flex; align-items: center; justify-content: center; animation: chatFadeUp 0.3s ease; }
-        .incoming-call-card { background: linear-gradient(145deg, #1a1a2e, #16213e); border-radius: 28px; padding: 40px 36px; text-align: center; width: 100%; max-width: 340px; box-shadow: 0 32px 80px rgba(0,0,0,0.5); border: 1px solid rgba(255,255,255,0.08); }
+        .incoming-call-card { background: linear-gradient(145deg, #18191a, #111112); border-radius: 28px; padding: 40px 36px; text-align: center; width: 100%; max-width: 340px; box-shadow: 0 32px 80px rgba(0,0,0,0.5); border: 1px solid rgba(255,255,255,0.08); }
         .incoming-call-avatar { width: 90px; height: 90px; border-radius: 50%; object-fit: cover; margin: 0 auto 16px; border: 3px solid rgba(255,255,255,0.2); animation: callRing 1.5s ease-in-out infinite; }
         .incoming-call-name { font-size: 22px; font-weight: 700; color: #fff; margin-bottom: 6px; }
         .incoming-call-type { font-size: 14px; color: rgba(255,255,255,0.45); margin-bottom: 36px; display: flex; align-items: center; justify-content: center; gap: 7px; }
@@ -781,7 +781,7 @@ const Chat = ({ inlineUserId, inlineChatUser, onBack }) => {
         .call-btn-label { font-size: 11px; color: rgba(255,255,255,0.4); margin-top: 10px; }
 
         /* Outgoing calling */
-        .calling-overlay { position: fixed; inset: 0; z-index: 900; background: linear-gradient(145deg, #1a1a2e, #16213e, #0f3460); display: flex; flex-direction: column; align-items: center; justify-content: center; animation: chatFadeUp 0.3s ease; }
+        .calling-overlay { position: fixed; inset: 0; z-index: 900; background: linear-gradient(145deg, #18191a, #111112, #0a0a0b); display: flex; flex-direction: column; align-items: center; justify-content: center; animation: chatFadeUp 0.3s ease; }
         .calling-avatar { width: 110px; height: 110px; border-radius: 50%; object-fit: cover; margin-bottom: 20px; border: 3px solid rgba(255,255,255,0.2); animation: callRing 1.5s ease-in-out infinite; }
         .calling-name { font-size: 26px; font-weight: 700; color: #fff; margin-bottom: 8px; }
         .calling-status { font-size: 14px; color: rgba(255,255,255,0.45); margin-bottom: 60px; }
@@ -791,7 +791,7 @@ const Chat = ({ inlineUserId, inlineChatUser, onBack }) => {
         /* Active call screen */
         .call-screen { position: fixed; inset: 0; z-index: 900; background: #000; display: flex; flex-direction: column; animation: chatFadeUp 0.3s ease; }
         .call-remote-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: #111; }
-        .call-remote-fallback { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; background: linear-gradient(145deg, #1a1a2e, #0f3460); }
+        .call-remote-fallback { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; background: linear-gradient(145deg, #18191a, #0a0a0b); }
         .call-remote-fallback img { width: 130px; height: 130px; border-radius: 50%; object-fit: cover; border: 3px solid rgba(255,255,255,0.2); margin-bottom: 16px; }
         .call-remote-fallback p { font-size: 20px; font-weight: 600; color: #fff; }
         .call-local-video { position: absolute; bottom: 130px; right: 20px; width: 110px; height: 150px; border-radius: 16px; object-fit: cover; border: 2px solid rgba(255,255,255,0.3); background: #222; z-index: 10; box-shadow: 0 4px 20px rgba(0,0,0,0.5); }
@@ -802,11 +802,11 @@ const Chat = ({ inlineUserId, inlineChatUser, onBack }) => {
         .call-ctrl-btn { width: 58px; height: 58px; border-radius: 50%; border: none; font-size: 20px; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: transform 0.15s, background 0.2s; }
         .call-ctrl-btn:hover { transform: scale(1.08); }
         .ctrl-mute   { background: rgba(255,255,255,0.18); color: #fff; }
-        .ctrl-mute.active    { background: #fff; color: #1a1a2e; }
+        .ctrl-mute.active    { background: #18191a; color: #18191a; }
         .ctrl-camera { background: rgba(255,255,255,0.18); color: #fff; }
-        .ctrl-camera.active  { background: #fff; color: #1a1a2e; }
+        .ctrl-camera.active  { background: #18191a; color: #18191a; }
         .ctrl-speaker{ background: rgba(255,255,255,0.18); color: #fff; }
-        .ctrl-speaker.active { background: #fff; color: #1a1a2e; }
+        .ctrl-speaker.active { background: #18191a; color: #18191a; }
         .ctrl-end { background: #e53e3e; color: #fff; width: 68px; height: 68px; font-size: 22px; box-shadow: 0 4px 20px rgba(229,62,62,0.5); }
 
         /* Call error */
@@ -852,7 +852,7 @@ const Chat = ({ inlineUserId, inlineChatUser, onBack }) => {
       {pastePreview && (
         <div className="paste-preview-overlay" onClick={clearAttachment}>
           <div className="paste-preview-card" onClick={e => e.stopPropagation()}>
-            <div className="paste-preview-title"><i className="fa-solid fa-image" style={{ color: "#89253E" }}></i> Send Image</div>
+            <div className="paste-preview-title"><i className="fa-solid fa-image" style={{ color: "#a2a5ab" }}></i> Send Image</div>
             <img src={pastePreview} alt="preview" className="paste-preview-img-el" />
             <input type="text" placeholder="Add a caption... (optional)" value={message} onChange={e => setMessage(e.target.value)} onKeyUp={e => e.key === "Enter" && handleSend()} className="paste-caption-input" autoFocus />
             <div className="paste-actions">
@@ -1010,12 +1010,12 @@ const Chat = ({ inlineUserId, inlineChatUser, onBack }) => {
             {attachType === "image" && attachPreview
               ? <img src={attachPreview} alt="preview" className="attach-preview-img" />
               : (
-                <div style={{ display: "flex", alignItems: "center", gap: 10, background: "#f0f4f8", padding: "10px 14px", borderRadius: 10, flex: 1 }}>
-                  <div style={{ width: 36, height: 36, borderRadius: 8, background: "rgba(58,97,134,0.1)", display: "flex", alignItems: "center", justifyContent: "center" }}>
-                    <i className="fa-solid fa-file" style={{ fontSize: 16, color: "#3A6186" }}></i>
+                <div style={{ display: "flex", alignItems: "center", gap: 10, background: "#1c1c1e", padding: "10px 14px", borderRadius: 10, flex: 1 }}>
+                  <div style={{ width: 36, height: 36, borderRadius: 8, background: "rgba(162,165,171,0.07)", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                    <i className="fa-solid fa-file" style={{ fontSize: 16, color: "#4a4d52" }}></i>
                   </div>
                   <div>
-                    <div style={{ fontSize: 13, fontWeight: 600, color: "#2d3748", maxWidth: 180, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{attachFile.name}</div>
+                    <div style={{ fontSize: 13, fontWeight: 600, color: "#d1d5db", maxWidth: 180, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{attachFile.name}</div>
                     <div style={{ fontSize: 11, color: "#a0aec0" }}>{formatSize(attachFile.size)}</div>
                   </div>
                 </div>
